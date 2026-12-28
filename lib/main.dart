@@ -14,6 +14,10 @@ part 'features/finance.dart';
 part 'features/account.dart';
 part 'features/reports.dart';
 
+// Kasbon masih dipertahankan di domain dan API, tetapi sementara tidak
+// ditampilkan di aplikasi mobile.
+const hiddenMobilePages = {PageId.finance};
+
 void main() => runApp(Adika(DemoGateway(), qr: Uri.base.queryParameters['qr']));
 
 class Adika extends StatelessWidget {
@@ -67,7 +71,8 @@ class _ScreenState extends State<Screen> {
   Gateway get api => widget.api;
   PageId get page => widget.page;
   bool allows(ActionId action) => data.actions.contains(action);
-  bool has(PageId id) => data.access.contains(id);
+  bool isVisible(PageId id) => !hiddenMobilePages.contains(id);
+  bool has(PageId id) => isVisible(id) && data.access.contains(id);
   ViewState state = ViewState.ready;
   String? error;
   final fields = <String, TextEditingController>{};
@@ -92,7 +97,7 @@ class _ScreenState extends State<Screen> {
   void initState() {
     super.initState();
     report = widget.report;
-    if (widget.space != null && !has(page)) {
+    if (!isVisible(page) || (widget.space != null && !has(page))) {
       state = ViewState.forbidden;
       return;
     }
@@ -186,6 +191,7 @@ class _ScreenState extends State<Screen> {
     String? qr,
   }) {
     if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    if (!isVisible(id)) return;
     final target = Screen(
       api,
       id,

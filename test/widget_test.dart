@@ -158,6 +158,22 @@ void main() {
     expect(find.textContaining('403'), findsOneWidget);
     expect(find.text('Ayu Lestari'), findsNothing);
   });
+  testWidgets('Kasbon tersembunyi dari menu dan halaman slip tetap tersedia', (
+    t,
+  ) async {
+    final space = DemoWorkspace(companies.first, Sensor.ready);
+    await t.pumpWidget(
+      showcase(Screen(DemoGateway(), PageId.home, space: space)),
+    );
+    expect(find.text('Kasbon'), findsNothing);
+    expect(find.text('Slip Gaji'), findsOneWidget);
+
+    await t.pumpWidget(
+      showcase(Screen(DemoGateway(), PageId.slip, space: space)),
+    );
+    expect(find.byType(SegmentedButton<int>), findsNothing);
+    expect(find.text('Slip Gaji'), findsOneWidget);
+  });
   testWidgets('QR anonim invalid dan valid', (t) async {
     await t.pumpWidget(Adika(DemoGateway(), qr: 'invalid'));
     await t.pump(const Duration(milliseconds: 400));
