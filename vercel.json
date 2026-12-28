@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "git clone --depth 1 --branch 3.44.9 https://github.com/flutter/flutter.git /tmp/adika-flutter && /tmp/adika-flutter/bin/flutter pub get --enforce-lockfile",
+  "buildCommand": "/tmp/adika-flutter/bin/flutter build web --release --no-pub --base-href /app/ --output build/demo/app --no-web-resources-cdn --no-wasm-dry-run && cp demo/index.html build/demo/index.html && test -s build/demo/app/index.html && test -s build/demo/app/main.dart.js",
+  "outputDirectory": "build/demo"
+}
