@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Adika Mobile · Demo interaktif</title>
+  <style>
+    @font-face {font-family:Jakarta;src:url('/app/assets/Jakarta.ttf');font-weight:200 800;font-display:swap}
+    * {box-sizing:border-box}
+    body {margin:0;color:#10253f;font:16px/1.6 Jakarta,system-ui,sans-serif;background:radial-gradient(ellipse at 75% 30%,#dcf4f0,transparent 54%),#f8fafc}
+    main {display:flex;align-items:center;justify-content:center;gap:clamp(32px,9vw,156px);min-height:100dvh;padding:24px}
+    aside {width:min(34vw,360px)}
+    header {display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;color:#006968}
+    header::before {content:"";width:9px;height:9px;border-radius:50%;background:#009999;box-shadow:0 0 0 5px #d9f3ef}
+    h1 {font-size:clamp(34px,4vw,52px);letter-spacing:-.055em;line-height:1.2;margin:16px 0}
+    p {color:#495f74;margin:0 0 28px}
+    dl {margin:0 0 24px}
+    dl div {display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #cfdde4}
+    dd {margin:0;font-weight:700;letter-spacing:.04em}
+    nav {display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+    a,button {font:600 14px Jakarta,system-ui,sans-serif;color:#006968;cursor:pointer;display:inline-flex;align-items:center;min-height:48px}
+    button {background:white;border:1px solid #b0c7cb;border-radius:12px;padding:0 16px;gap:8px}
+    button:hover {background:#e6f7f5}
+    a:focus-visible,button:focus-visible {outline:3px solid #009999;outline-offset:4px}
+    small {display:block;color:#506477;margin-top:24px}
+    .device {position:relative;width:410px;height:clamp(600px,calc(100dvh - 64px),892px);padding:30px 9px 20px;background:#101a25;border:1px solid #536270;border-radius:48px;box-shadow:inset 0 0 0 3px #354351,0 32px 60px -24px #10253f59,0 8px 20px #10253f17}
+    .device::before,.device::after {content:"";position:absolute;left:50%;transform:translateX(-50%);border-radius:10px}
+    .device::before {width:62px;height:5px;top:13px;background:#384452}
+    .device::after {width:110px;height:4px;bottom:8px;background:#d3dce4}
+    iframe {display:block;border:0;border-radius:28px;width:100%;height:100%;background:#f8fafc}
+    @media(max-width:760px),(max-height:520px) {
+      aside,.device::before,.device::after {display:none}
+      main,.device,iframe {width:100%;height:100dvh;padding:0;border:0;border-radius:0;box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <aside>
+      <header>Demo interaktif</header>
+      <h1>Adika Mobile</h1>
+      <p>Masuk dengan akun contoh dan pilih PT Adika Mitra Abadi untuk mencoba semua menu.</p>
+      <dl>
+        <div><dt>Username</dt><dd>demo</dd></div>
+        <div><dt>Kata sandi</dt><dd>demo</dd></div>
+        <div><dt>Kode verifikasi</dt><dd>123456</dd></div>
+      </dl>
+      <nav>
+        <button type="button" id="reset"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Mulai ulang</button>
+        <a id="switch" href="?qr=demo">Coba laporan publik</a>
+      </nav>
+      <small>Seluruh data dalam demo ini bersifat fiktif. Gunakan data contoh saja.</small>
+    </aside>
+    <section class="device" aria-label="Simulator ponsel">
+      <iframe title="Aplikasi Adika Mobile"></iframe>
+    </section>
+  </main>
+  <script>
+    const qr = new URLSearchParams(location.search).get('qr');
+    const frame = document.querySelector('iframe');
+    const route = qr === null ? '/app/' : '/app/?qr=' + encodeURIComponent(qr);
+    if (qr !== null) {
+      document.querySelector('dl').hidden = true;
+      document.querySelector('p').textContent = 'Coba kirim laporan tanpa login, salin token contoh, lalu pantau status tiket.';
+      document.querySelector('#switch').href = '/';
+      document.querySelector('#switch').textContent = 'Kembali ke login';
+    }
+    frame.src = route;
+    document.querySelector('#reset').onclick = () => frame.contentWindow.location.replace(route);
+  </script>
+</body>
+</html>
